@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
+           targetNamespace="http://biblioteca/catalogo"
+           xmlns="http://biblioteca.example/catalogo"
+           elementFormDefault="qualified">
+    
+  <xs:element name="catalogo">
+    <xs:annotation>
+      <xs:documentation>Elemento raiz del catalogo de la Biblioteca Municipal Palma del Rio.</xs:documentation>
+    </xs:annotation>
+    <xs:complexType>
+      <xs:sequence>
+        <xs:element name="libros">
+          <xs:annotation>
+            <xs:documentation>Contenedor con la lista de obras registradas en esta seccion.</xs:documentation>
+          </xs:annotation>
+          <xs:complexType>
+            <xs:sequence>
+              <xs:element name="libro" type="tipoLibro" minOccurs="1" maxOccurs="unbounded"/>
+            </xs:sequence>
+          </xs:complexType>
+        </xs:element>
+      </xs:sequence>
+      <xs:attribute name="seccion" type="tipoSeccion" use="required"/>
+      <xs:attribute name="fechaActualizacion" type="xs:date" use="required"/>
+    </xs:complexType>
+  </xs:element>
+
+  <xs:complexType name="tipoLibro">
+    <xs:sequence>
+      <xs:element name="Titulo" type="String"/>
+      <xs:element name="Idioma" type="String"/>
+      <xs:element name="Publicación" type="integer"/>
+      <xs:element name="Paginas" type="integer"/>
+      <xs:element name="Editorial" type="String"/>
+      <xs:element name="Genero" type="tipoGenero"/>
+      <xs:element name="Etiquetas" type="string"/>
+      <xs:element name="Autores">
+        <xs:complexType>
+          <xs:sequence>
+            <xs:element name="Autores" type="xs:string" minOccurs="1" maxOccurs="5"/>
+          </xs:sequence>
+        </xs:complexType>
+      </xs:element>
+      <xs:element name="Titulo">
+        <xs:simpleType>
+          <xs:restriction base="xs:string">
+            <xs:maxLength value="150"/>
