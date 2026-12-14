@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo xmlns="http://biblioteca.example/catalogo"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://biblioteca.example/catalogo biblioteca.xsd"
+          seccion="juvenil" fechaActualizacion="2026-12-11">
+  <libros>
+    <libro codigo="357-842-047-183-6" idioma="es">
+      <titulo>La historia interminable</titulo>
+      <autor>
+        <nombre>Michael</nombre>
+        <apellidos>Ende</apellidos>
+        <nacionalidad>Alemana</nacionalidad>
+      </autor>
+      <autor>
+        <nombre>Roswitha</nombre>
+        <apellidos>Quadflieg</apellidos>
+      </autor>
+      <publicacion>
+        <editorial>Alfaguara</editorial>
+        <anio>2019</anio>
+        <paginas>496</paginas>
+      </publicacion>
+      <genero>novela</genero>
+      <valoracion>4.9</valoracion>
+      <ilustrado>true</ilustrado>
+      <etiquetas>fantasia aventura clasico</etiquetas>
+      <ejemplares>
+        <ejemplar codigoInventario="LB-000701" estado="nuevo">
+          <ubicacion>Estanteria J-02</ubicacion>
+          <prestamoActual>
+            <socioId>SOC-0412</socioId>
+            <fechaSalida>2026-12-01</fechaSalida>
+            <fechaDevolucion>2026-12-15</fechaDevolucion>
+          </prestamoActual>
+        </ejemplar>
+      </ejemplares>
+    </libro>
+    <libro codigo="357-849-838-754-5" idioma="en">
+      <titulo>Coraline</titulo>
+      <autor>
+        <nombre>Neil</nombre>
+        <apellidos>Gaiman</apellidos>
+        <nacionalidad>Británica</nacionalidad>
+      </autor>
+      <publicacion>
+        <editorial>Bloomsbury</editorial>
+        <anio>2012</anio>
+        <paginas>176</paginas>
+      </publicacion>
+      <genero>novela</genero>
+      <valoracion>4.7</valoracion>
+      <ilustrado>true</ilustrado>
+      <etiquetas>misterio fantasia</etiquetas>
+      <ejemplares>
+        <ejemplar codigoInventario="LB-000702" estado="bueno">
+          <ubicacion>Estanteria J-05</ubicacion>
+        </ejemplar>
+      </ejemplares>
+    </libro>
+  </libros>
+</catalogo>

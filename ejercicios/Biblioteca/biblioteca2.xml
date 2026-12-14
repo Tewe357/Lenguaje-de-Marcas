@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo xmlns="http://biblioteca.example/catalogo"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://biblioteca.example/catalogo biblioteca.xsd"
+          seccion="infantil"
+          fechaActualizacion="2026-12-11">
+
+  <!-- Catálogo de la sección infantil y juvenil de la Biblioteca Municipal Palma del Río -->
+  <libros>
+    <!-- Libro 1: Género infantil en francés con 2 ejemplares (uno libre y otro en préstamo) -->
+    <libro codigo="357-847-888-445-2" idioma="fr">
+      <titulo>El Principito</titulo>
+      <autor>
+        <nombre>Antoine</nombre>
+        <apellidos>de Saint-Exupéry</apellidos>
+        <nacionalidad>Francesa</nacionalidad>
+      </autor>
+      <publicacion>
+        <editorial>Salamandra &amp; Gallimard</editorial>
+        <anio>2020</anio>
+        <paginas>96</paginas>
+      </publicacion>
+      <genero>infantil</genero>
+      <valoracion>4.8</valoracion>
+      <ilustrado>true</ilustrado>
+      <etiquetas>infantil fábula amistad estrellas clásico</etiquetas>
+      <ejemplares>
+        <ejemplar codigoInventario="LB-000401" estado="nuevo">
+          <ubicacion><![CDATA[Sala Infantil I-01 <Planta Baja>]]></ubicacion>
+        </ejemplar>
+        <ejemplar codigoInventario="LB-000402" estado="bueno">
+          <ubicacion><![CDATA[Sala Infantil I-01 <Planta Baja>]]></ubicacion>
+          <prestamoActual>
+            <socioId>SOC-0289</socioId>
+            <fechaSalida>2026-12-05</fechaSalida>
+            <fechaDevolucion>2026-12-19</fechaDevolucion>
+          </prestamoActual>
+        </ejemplar>
+      </ejemplares>
+    </libro>
+
+    <!-- Libro 2: Género historia con 3 autores y referencia a entidad (&lt;) -->
+    <libro codigo="357-846-751-903-8">
+      <titulo>Historia de España para jóvenes (&lt; 16 años)</titulo>
+      <autor>
+        <nombre>Arturo</nombre>
+        <apellidos>Pérez-Reverte</apellidos>
+        <nacionalidad>Española</nacionalidad>
+      </autor>
+      <autor>
+        <nombre>Fernando</nombre>
+        <apellidos>García de Cortázar</apellidos>
+      </autor>
+      <autor>
+        <nombre>María</nombre>
+        <apellidos>Elvira Roca Barea</apellidos>
+        <nacionalidad>Española</nacionalidad>
+      </autor>
+      <publicacion>
+        <editorial>Espasa</editorial>
+        <anio>2022</anio>
+        <paginas>320</paginas>
+      </publicacion>
+      <genero>historia</genero>
+      <valoracion>4.6</valoracion>
+      <ilustrado>true</ilustrado>
+      <etiquetas>historia españa divulgación aprendizaje</etiquetas>
+      <ejemplares>
+        <ejemplar codigoInventario="LB-000512" estado="nuevo">
+          <ubicacion><![CDATA[Estantería H-04 <Sección Historia & Biografías>]]></ubicacion>
+        </ejemplar>
+      </ejemplares>
+    </libro>
+
+    <!-- Libro 3: Género ensayo (sin atributo idioma para usar "es" por defecto) -->
+    <libro codigo="357-849-992-610-4">
+      <titulo>Sapiens. De animales a dioses (edición adaptada)</titulo>
+      <autor>
+        <nombre>Yuval Noah</nombre>
+        <apellidos>Harari</apellidos>
+        <nacionalidad>Israelí</nacionalidad>
+      </autor>
+      <publicacion>
+        <editorial>Debate</editorial>
+        <anio>2023</anio>
+        <paginas>288</paginas>
+      </publicacion>
+      <genero>ensayo</genero>
+      <valoracion>4.9</valoracion>
+      <ilustrado>false</ilustrado>
+      <etiquetas>ensayo evolución humanidad ciencia sociedad</etiquetas>
+      <ejemplares>
+        <ejemplar codigoInventario="LB-000615" estado="bueno">
+          <ubicacion><![CDATA[Estantería E-09 <Ala Juvenil - Planta 1>]]></ubicacion>
+        </ejemplar>
+      </ejemplares>
+    </libro>
+  </libros>
+
+</catalogo>

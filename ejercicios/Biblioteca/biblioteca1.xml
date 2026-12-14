@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo xmlns="http://biblioteca.example/catalogo"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://biblioteca.example/catalogo biblioteca.xsd"
+          seccion="general"
+          fechaActualizacion="2026-12-11">
+
+  <!-- Catálogo de la sección general de la Biblioteca Municipal Palma del Río -->
+  <libros>
+    <!-- Libro 1: Novela clásica con referencia a entidad (&amp;) y dos ejemplares -->
+    <libro codigo="357-842-041-214-6" idioma="es">
+      <titulo>Don Quijote de la Mancha</titulo>
+        <autor>
+          <nombre>Miguel</nombre>
+          <apellidos>de Cervantes Saavedra</apellidos>
+          <nacionalidad>Española</nacionalidad>
+        </autor>
+      <publicacion>
+        <editorial>Penguin &amp; Alfaguara</editorial>
+        <anio>2015</anio>
+        <paginas>1344</paginas>
+      </publicacion>
+      <genero>novela</genero>
+      <valoracion>4.9</valoracion>
+      <ilustrado>true</ilustrado>
+      <etiquetas>clásico literatura española caballería humor</etiquetas>
+      <ejemplares>
+        <!-- Ejemplar disponible en estantería -->
+        <ejemplar codigoInventario="LB-000101" estado="bueno">
+          <ubicacion>Estantería A-01</ubicacion>
+        </ejemplar>
+        <!-- Ejemplar actualmente en préstamo -->
+        <ejemplar codigoInventario="LB-000102" estado="nuevo">
+          <ubicacion>Estantería A-01</ubicacion>
+          <prestamoActual>
+            <socioId>SOC-0142</socioId>
+            <fechaSalida>2026-12-02</fechaSalida>
+            <fechaDevolucion>2026-12-16</fechaDevolucion>
+          </prestamoActual>
+        </ejemplar>
+      </ejemplares>
+    </libro>
+
+    <!-- Libro 2: Obra de ciencia con dos autores y sin nacionalidad en el segundo -->
+    <libro codigo="357-843-441-892-3">
+      <titulo>Breve historia del tiempo</titulo>
+        <autor>
+          <nombre>Stephen</nombre>
+          <apellidos>Hawking</apellidos>
+          <nacionalidad>Británica</nacionalidad>
+        </autor>
+        <autor>
+          <nombre>Leonard</nombre>
+          <apellidos>Mlodinow</apellidos>
+        </autor>
+      <publicacion>
+        <editorial>Crítica</editorial>
+        <anio>2018</anio>
+        <paginas>256</paginas>
+      </publicacion>
+      <genero>ciencia</genero>
+      <valoracion>4.7</valoracion>
+      <ilustrado>true</ilustrado>
+      <etiquetas>física cosmología universo divulgación</etiquetas>
+      <ejemplares>
+        <ejemplar codigoInventario="LB-000205" estado="desgastado">
+          <ubicacion>Estantería C-14</ubicacion>
+        </ejemplar>
+      </ejemplares>
+    </libro>
+
+    <!-- Libro 3: Poesía en inglés (atributo idioma distinto al de por defecto) -->
+    <libro codigo="357-843-760-415-1" idioma="en">
+      <titulo>Leaves of Grass</titulo>
+        <autor>
+          <nombre>Walt</nombre>
+          <apellidos>Whitman</apellidos>
+          <nacionalidad>Estadounidense</nacionalidad>
+        </autor>
+      <publicacion>
+        <editorial>Penguin Classics</editorial>
+        <anio>2005</anio>
+        <paginas>496</paginas>
+      </publicacion>
+      <genero>poesia</genero>
+      <valoracion>4.5</valoracion>
+      <ilustrado>false</ilustrado>
+      <etiquetas>poesía naturaleza clásico américa</etiquetas>
+      <ejemplares>
+        <ejemplar codigoInventario="LB-000310" estado="reparacion">
+          <ubicacion>Depósito B-03</ubicacion>
+        </ejemplar>
+      </ejemplares>
+    </libro>
+  </libros>
+
+</catalogo>

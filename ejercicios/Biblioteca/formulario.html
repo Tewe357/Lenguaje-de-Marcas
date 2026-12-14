@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulario Catálogo Biblioteca</title>
+</head>
+<body>
+  <h1>Catálogo Biblioteca</h1>
+
+  <form method="get" action="formulario.html">
+    <fieldset>
+      <legend>Catálogo</legend>
+      <label>Sección:
+        <select name="seccion" required>
+          <option value="">-- Selecciona --</option>
+          <option value="general">general</option>
+          <option value="infantil">infantil</option>
+          <option value="juvenil">juvenil</option>
+        </select>
+      </label>
+      <label>Fecha actualización:
+        <input type="date" name="fechaActualizacion" required>
+      </label>
+    </fieldset>
+
+    <!-- LIBRO 1 (con 2 autores repetidos) -->
+    <fieldset>
+      <legend>Libro 1</legend>
+      <label>Código: <input type="text" name="codigo" pattern="357-[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]" required></label><br>
+      <label>Idioma: <input type="text" name="idioma" pattern="[a-z]{2}"></label><br>
+      <label>Título: <input type="text" name="titulo" maxlength="150" required></label><br>
+      <label>Género:
+        <select name="genero" required>
+          <option value="">-- Selecciona --</option>
+          <option value="novela">novela</option>
+          <option value="ensayo">ensayo</option>
+          <option value="ciencia">ciencia</option>
+          <option value="historia">historia</option>
+          <option value="infantil">infantil</option>
+          <option value="poesia">poesia</option>
+        </select>
+      </label><br>
+      <label>Valoración: <input type="number" name="valoracion" min="0" max="5" step="0.1" required></label><br>
+      <label>Ilustrado:
+        <input type="radio" name="ilustrado" value="true" required> Sí
+        <input type="radio" name="ilustrado" value="false" required> No
+      </label><br>
+      <label>Etiquetas: <input type="text" name="etiquetas" required></label>
+
+      <fieldset>
+        <legend>Autor 1</legend>
+        <label>Nombre: <input type="text" name="nombre" required></label>
+        <label>Apellidos: <input type="text" name="apellidos" required></label>
+        <label>Nacionalidad: <input type="text" name="nacionalidad"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Autor 2</legend>
+        <label>Nombre: <input type="text" name="nombre" required></label>
+        <label>Apellidos: <input type="text" name="apellidos" required></label>
+        <label>Nacionalidad: <input type="text" name="nacionalidad"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Publicación</legend>
+        <label>Editorial: <input type="text" name="editorial" required></label>
+        <label>Año: <input type="number" name="anio" min="1900" max="2026" required></label>
+        <label>Páginas: <input type="number" name="paginas" min="1" required></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ejemplar</legend>
+        <label>Código inventario: <input type="text" name="codigoInventario" pattern="LB-[0-9]{6}" required></label>
+        <label>Estado:
+          <select name="estado" required>
+            <option value="">-- Selecciona --</option>
+            <option value="nuevo">nuevo</option>
+            <option value="bueno">bueno</option>
+            <option value="desgastado">desgastado</option>
+            <option value="reparacion">reparacion</option>
+          </select>
+        </label>
+        <label>Ubicación: <input type="text" name="ubicacion" required></label>
+
+        <fieldset>
+          <legend>Préstamo (opcional)</legend>
+          <label>Socio: <input type="text" name="socioId" pattern="SOC-[0-9]{4}"></label>
+          <label>Salida: <input type="date" name="fechaSalida"></label>
+          <label>Devolución: <input type="date" name="fechaDevolucion"></label>
+        </fieldset>
+      </fieldset>
+    </fieldset>
+
+    <!-- LIBRO 2 -->
+    <fieldset>
+      <legend>Libro 2</legend>
+      <label>Código: <input type="text" name="codigo" pattern="357-[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]" required></label><br>
+      <label>Idioma: <input type="text" name="idioma" pattern="[a-z]{2}"></label><br>
+      <label>Título: <input type="text" name="titulo" maxlength="150" required></label><br>
+      <label>Género:
+        <select name="genero" required>
+          <option value="">-- Selecciona --</option>
+          <option value="novela">novela</option>
+          <option value="ensayo">ensayo</option>
+          <option value="ciencia">ciencia</option>
+          <option value="historia">historia</option>
+          <option value="infantil">infantil</option>
+          <option value="poesia">poesia</option>
+        </select>
+      </label><br>
+      <label>Valoración: <input type="number" name="valoracion" min="0" max="5" step="0.1" required></label><br>
+      <label>Ilustrado:
+        <select name="ilustrado" required>
+          <option value="">-- Selecciona --</option>
+          <option value="true">Sí</option>
+          <option value="false">No</option>
+        </select>
+      </label><br>
+      <label>Etiquetas: <input type="text" name="etiquetas" required></label>
+
+      <fieldset>
+        <legend>Autor</legend>
+        <label>Nombre: <input type="text" name="nombre" required></label>
+        <label>Apellidos: <input type="text" name="apellidos" required></label>
+        <label>Nacionalidad: <input type="text" name="nacionalidad"></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Publicación</legend>
+        <label>Editorial: <input type="text" name="editorial" required></label>
+        <label>Año: <input type="number" name="anio" min="1900" max="2026" required></label>
+        <label>Páginas: <input type="number" name="paginas" min="1" required></label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ejemplar</legend>
+        <label>Código inventario: <input type="text" name="codigoInventario" pattern="LB-[0-9]{6}" required></label>
+        <label>Estado:
+          <select name="estado" required>
+            <option value="">-- Selecciona --</option>
+            <option value="nuevo">nuevo</option>
+            <option value="bueno">bueno</option>
+            <option value="desgastado">desgastado</option>
+            <option value="reparacion">reparacion</option>
+          </select>
+        </label>
+        <label>Ubicación: <input type="text" name="ubicacion" required></label>
+
+        <fieldset>
+          <legend>Préstamo (opcional)</legend>
+          <label>Socio: <input type="text" name="socioId" pattern="SOC-[0-9]{4}"></label>
+          <label>Salida: <input type="date" name="fechaSalida"></label>
+          <label>Devolución: <input type="date" name="fechaDevolucion"></label>
+        </fieldset>
+      </fieldset>
+    </fieldset>
+
+    <button type="submit">Enviar</button>
+  </form>
+</body>
+</html>

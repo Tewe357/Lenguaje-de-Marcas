@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<catalogo xmlns="http://biblioteca.example/catalogo"
+          xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+          xsi:schemaLocation="http://biblioteca.example/catalogo biblioteca.xsd"
+          seccion="general"
+          fechaActualizacion="2026-12-11">
+
+  <libros>
+    <!-- ERROR 1: Patrón inválido en el atributo codigo (debe empezar por 357- y tener 10 dígitos separados por guiones) -->
+    <libro codigo="999-12345" idioma="es">
+      <titulo>Libro de prueba con errores de validación</titulo>
+        <autor>
+          <nombre>Ana</nombre>
+          <apellidos>Martínez López</apellidos>
+        </autor>
+      <publicacion>
+        <editorial>Editorial Sur</editorial>
+        <!-- ERROR 2: Rango erroneo en año (debe estar entre 1900 y 2026) -->
+        <anio>1850</anio>
+        <paginas>210</paginas>
+      </publicacion>
+      <!-- ERROR 3: Valor fuera de tipoGenero (solo novela, ensayo, ciencia, historia, infantil o poesia) -->
+      <genero>terror</genero>
+      <!-- ERROR 4: Tipo de dato incorrecto en valoracion -->
+      <valoracion>muy bueno</valoracion>
+      <ilustrado>true</ilustrado>
+      <etiquetas>prueba error validacion</etiquetas>
+      <ejemplares>
+        <!-- ERROR 5: Valor fuera de tipoEstado (solo nuevo, bueno, desgastado o reparacion) -->
+        <ejemplar codigoInventario="LB-000999" estado="roto">
+          <ubicacion>Estantería Z-99</ubicacion>
+        </ejemplar>
+      </ejemplares>
+    </libro>
+  </libros>
+
+</catalogo>

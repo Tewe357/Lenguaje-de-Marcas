@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema"
-           targetNamespace="http://biblioteca/catalogo"
+           targetNamespace="http://biblioteca.example/catalogo"
            xmlns="http://biblioteca.example/catalogo"
            elementFormDefault="qualified">
-    
+
   <xs:element name="catalogo">
     <xs:annotation>
-      <xs:documentation>Elemento raiz del catalogo de la Biblioteca Municipal Palma del Rio.</xs:documentation>
+      <xs:documentation>Elemento raíz del catálogo de la Biblioteca Municipal Palma del Río.</xs:documentation>
     </xs:annotation>
     <xs:complexType>
       <xs:sequence>
         <xs:element name="libros">
           <xs:annotation>
-            <xs:documentation>Contenedor con la lista de obras registradas en esta seccion.</xs:documentation>
+            <xs:documentation>Contenedor con la lista de obras registradas en la sección.</xs:documentation>
           </xs:annotation>
           <xs:complexType>
             <xs:sequence>
@@ -27,22 +27,183 @@
   </xs:element>
 
   <xs:complexType name="tipoLibro">
+    <xs:annotation>
+      <xs:documentation>Estructura completa de cada libro registrado en el catálogo.</xs:documentation>
+    </xs:annotation>
     <xs:sequence>
-      <xs:element name="Titulo" type="String"/>
-      <xs:element name="Idioma" type="String"/>
-      <xs:element name="Publicación" type="integer"/>
-      <xs:element name="Paginas" type="integer"/>
-      <xs:element name="Editorial" type="String"/>
-      <xs:element name="Genero" type="tipoGenero"/>
-      <xs:element name="Etiquetas" type="string"/>
-      <xs:element name="Autores">
+      <xs:element name="titulo" type="tipoTitulo"/>
+      <xs:element name="autor" type="tipoAutor" minOccurs="1" maxOccurs="5"/>
+      <xs:element name="publicacion" type="tipoPublicacion"/>
+      <xs:element name="genero" type="tipoGenero"/>
+      <xs:element name="valoracion" type="tipoValoracion"/>
+      <xs:element name="ilustrado" type="xs:boolean"/>
+      <xs:element name="etiquetas" type="tipoListaEtiquetas"/>
+      <xs:element name="ejemplares">
         <xs:complexType>
           <xs:sequence>
-            <xs:element name="Autores" type="xs:string" minOccurs="1" maxOccurs="5"/>
+            <xs:element name="ejemplar" type="tipoEjemplar" minOccurs="1" maxOccurs="unbounded"/>
           </xs:sequence>
         </xs:complexType>
       </xs:element>
-      <xs:element name="Titulo">
-        <xs:simpleType>
-          <xs:restriction base="xs:string">
-            <xs:maxLength value="150"/>
+    </xs:sequence>
+    <xs:attribute name="codigo" type="tipoCodigoLibro" use="required"/>
+    <xs:attribute name="idioma" type="tipoIdioma" use="optional" default="es"/>
+  </xs:complexType>
+
+  <xs:simpleType name="tipoSeccion">
+    <xs:annotation>
+      <xs:documentation>Sección de la biblioteca a la que pertenece el catálogo.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="general"/>
+      <xs:enumeration value="infantil"/>
+      <xs:enumeration value="juvenil"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoCodigoLibro">
+    <xs:annotation>
+      <xs:documentation>Código interno del libro: prefijo 357- seguido de 10 dígitos separados por guiones (357-123-456-789-0).</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="357-[0-9]{3}-[0-9]{3}-[0-9]{3}-[0-9]"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoIdioma">
+    <xs:annotation>
+      <xs:documentation>Código de idioma de 2 letras en minúscula (por ejemplo: es, en, fr).</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="[a-z]{2}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoTitulo">
+    <xs:annotation>
+      <xs:documentation>Título de la obra, obligatorio y con un máximo de 150 caracteres.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:minLength value="1"/>
+      <xs:maxLength value="150"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoAnio">
+    <xs:annotation>
+      <xs:documentation>Año de edición de la obra, entre 1900 y 2026.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:integer">
+      <xs:minInclusive value="1900"/>
+      <xs:maxInclusive value="2026"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoGenero">
+    <xs:annotation>
+      <xs:documentation>Género literario permitido en el catálogo.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="novela"/>
+      <xs:enumeration value="ensayo"/>
+      <xs:enumeration value="ciencia"/>
+      <xs:enumeration value="historia"/>
+      <xs:enumeration value="infantil"/>
+      <xs:enumeration value="poesia"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoValoracion">
+    <xs:annotation>
+      <xs:documentation>Puntuación media de los lectores (entre 0 y 5,0).</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:decimal">
+      <xs:minInclusive value="0"/>
+      <xs:maxInclusive value="5"/>
+      <xs:fractionDigits value="1"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoListaEtiquetas">
+    <xs:annotation>
+      <xs:documentation>Lista de palabras clave.</xs:documentation>
+    </xs:annotation>
+    <xs:list itemType="xs:string"/>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoCodigoInventario">
+    <xs:annotation>
+      <xs:documentation>Código único de inventario físico: prefijo LB- seguido de 6 dígitos (LB-000042).</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="LB-[0-9]{6}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoEstado">
+    <xs:annotation>
+      <xs:documentation>Estado físico de conservación.</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:enumeration value="nuevo"/>
+      <xs:enumeration value="bueno"/>
+      <xs:enumeration value="desgastado"/>
+      <xs:enumeration value="reparacion"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:simpleType name="tipoSocioId">
+    <xs:annotation>
+      <xs:documentation>Identificador del socio: prefijo SOC- seguido de 4 números (SOC-0125).</xs:documentation>
+    </xs:annotation>
+    <xs:restriction base="xs:string">
+      <xs:pattern value="SOC-[0-9]{4}"/>
+    </xs:restriction>
+  </xs:simpleType>
+
+  <xs:complexType name="tipoAutor">
+    <xs:annotation>
+      <xs:documentation>Datos de un autor (nombre, apellidos obligatorios y nacionalidad opcional).</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="nombre" type="xs:string"/>
+      <xs:element name="apellidos" type="xs:string"/>
+      <xs:element name="nacionalidad" type="xs:string" minOccurs="0"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="tipoPublicacion">
+    <xs:annotation>
+      <xs:documentation>editorial, año de edición y número de páginas.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="editorial" type="xs:string"/>
+      <xs:element name="anio" type="tipoAnio"/>
+      <xs:element name="paginas" type="xs:positiveInteger"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="tipoPrestamo">
+    <xs:annotation>
+      <xs:documentation>Datos del préstamo a Socio cuando el libro no está disponible.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="socioId" type="tipoSocioId"/>
+      <xs:element name="fechaSalida" type="xs:date"/>
+      <xs:element name="fechaDevolucion" type="xs:date"/>
+    </xs:sequence>
+  </xs:complexType>
+
+  <xs:complexType name="tipoEjemplar">
+    <xs:annotation>
+      <xs:documentation>Copia de un libro con su ubicación, estado y préstamo opcional.</xs:documentation>
+    </xs:annotation>
+    <xs:sequence>
+      <xs:element name="ubicacion" type="xs:string"/>
+      <xs:element name="prestamoActual" type="tipoPrestamo" minOccurs="0"/>
+    </xs:sequence>
+    <xs:attribute name="codigoInventario" type="tipoCodigoInventario" use="required"/>
+    <xs:attribute name="estado" type="tipoEstado" use="required"/>
+  </xs:complexType>
+
+</xs:schema>
